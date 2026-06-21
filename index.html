@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robux Budget Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Made with ideas from Emma, Noah, Jordan, and Sophie</p>
+        <h1 id="page-title">Robux Budget Buddy</h1>
+        <p class="intro">A simple tracker that helps kids plan Robux spending before too much real money disappears.</p>
+      </div>
+
+      <div class="quick-stats" aria-label="Budget summary">
+        <div>
+          <span class="stat-label">Budget</span>
+          <strong id="budgetStat">$25.00</strong>
+        </div>
+        <div>
+          <span class="stat-label">Spent</span>
+          <strong id="spentStat">$0.00</strong>
+        </div>
+        <div>
+          <span class="stat-label">Left</span>
+          <strong id="leftStat">$25.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracker-layout" aria-label="Robux budget tracker">
+      <form class="budget-panel" id="budgetForm">
+        <div class="section-heading">
+          <h2>Plan Your Robux</h2>
+          <p>Set a money limit, add purchases, and see when it is time to stop.</p>
+        </div>
+
+        <label for="kidName">Name</label>
+        <select id="kidName" name="kidName">
+          <option>Emma</option>
+          <option>Noah</option>
+          <option>Jordan</option>
+          <option>Sophie</option>
+          <option>Someone else</option>
+        </select>
+
+        <label for="budgetAmount">Monthly budget in dollars</label>
+        <input id="budgetAmount" name="budgetAmount" type="number" min="1" step="1" value="25">
+
+        <label for="purchaseAmount">New Robux purchase cost</label>
+        <input id="purchaseAmount" name="purchaseAmount" type="number" min="0" step="0.01" placeholder="Example: 4.99">
+
+        <label for="purchaseNote">What was it for?</label>
+        <input id="purchaseNote" name="purchaseNote" type="text" maxlength="40" placeholder="Outfit, game pass, pet...">
+
+        <div class="button-row">
+          <button type="submit">Add Purchase</button>
+          <button class="secondary" type="button" id="resetButton">Reset</button>
+        </div>
+      </form>
+
+      <section class="dashboard" aria-live="polite">
+        <div class="status-band" id="statusBand">
+          <span id="statusIcon" aria-hidden="true">✓</span>
+          <div>
+            <h2 id="statusTitle">Ready to plan</h2>
+            <p id="statusText">Add a purchase to see your Robux money check.</p>
+          </div>
+        </div>
+
+        <div class="meter-area">
+          <div class="meter-labels">
+            <span>$0</span>
+            <span id="meterMax">$25</span>
+          </div>
+          <div class="meter" aria-label="Budget used">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart" id="chart" aria-label="Spending chart">
+            <div class="bar spent" id="spentBar"><span>Spent</span></div>
+            <div class="bar left" id="leftBar"><span>Left</span></div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <h3>Kid Budget Rule</h3>
+          <p>If the tracker turns yellow, pause and think. If it turns red, wait until next month before buying more Robux.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="people-section" aria-labelledby="people-title">
+      <div class="section-heading">
+        <h2 id="people-title">What Everyone Needed</h2>
+        <p>Emma, Noah, Jordan, and Sophie all wanted something simple, clear, and fun enough to actually use.</p>
+      </div>
+      <div class="people-grid">
+        <article>
+          <h3>Easy words</h3>
+          <p>No confusing money language. Just budget, spent, and left.</p>
+        </article>
+        <article>
+          <h3>Clear stop sign</h3>
+          <p>Colors show when Robux spending is okay, getting high, or over the limit.</p>
+        </article>
+        <article>
+          <h3>Quick history</h3>
+          <p>The list remembers what was bought so families can talk about choices.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-title">
+      <div class="section-heading">
+        <h2 id="history-title">Purchase List</h2>
+        <p>Recent Robux purchases saved on this device.</p>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </section>
+
+    <section class="info-section" aria-labelledby="info-title">
+      <h2 id="info-title">About This Website</h2>
+      <p>This website helps kids and other people slow down before buying Robux. It does not connect to Roblox or any bank account. It is just a friendly place to plan a money limit and check if a new purchase still fits.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
